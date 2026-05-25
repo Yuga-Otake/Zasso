@@ -1,0 +1,172 @@
+.start-screen {
+  background: white;
+  border-radius: 20px;
+  padding: 32px 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  max-width: 480px;
+  width: 100%;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.start-hero {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.grass-emoji {
+  font-size: 80px;
+  margin-bottom: 8px;
+  animation: sway 3s ease-in-out infinite;
+  display: block;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+.app-title {
+  font-size: 42px;
+  font-weight: 900;
+  color: #2d5a1b;
+  margin: 0;
+  text-shadow: 2px 2px 4px rgba(45, 90, 27, 0.15);
+}
+
+.app-subtitle {
+  font-size: 18px;
+  color: #5a7c4a;
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.start-description {
+  text-align: center;
+  background: #f0f9eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 28px;
+}
+
+.start-description p {
+  margin: 4px 0;
+  color: #5a7c4a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.quiz-options {
+  margin-bottom: 24px;
+}
+
+.options-title {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #5a7c4a;
+  margin: 0 0 16px;
+}
+
+.option-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.option-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 8px;
+  border: 2px solid #d4e6c3;
+  border-radius: 16px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  max-width: 120px;
+}
+
+.option-btn:hover {
+  background: #f0f9eb;
+  border-color: #5a9a3c;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(90, 154, 60, 0.25);
+}
+
+.option-btn:nth-child(2) {
+  background: #5a9a3c;
+  border-color: #5a9a3c;
+  color: white;
+}
+
+.option-btn:nth-child(2):hover {
+  background: #4a8a2c;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(90, 154, 60, 0.4);
+}
+
+.option-num {
+  font-size: 36px;
+  font-weight: 900;
+  color: #2d5a1b;
+  line-height: 1;
+}
+
+.option-btn:nth-child(2) .option-num {
+  color: white;
+}
+
+.option-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #5a7c4a;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.option-btn:nth-child(2) .option-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.option-label small {
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.start-tips {
+  background: #fffef0;
+  border: 1px solid #ffeaa0;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.start-tips h4 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #856404;
+  font-weight: 700;
+}
+
+.start-tips ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.start-tips li {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.8;
+}

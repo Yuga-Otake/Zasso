@@ -1,0 +1,149 @@
+.result-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  max-width: 560px;
+  width: 100%;
+  animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.result-banner.correct {
+  background: linear-gradient(135deg, #d4edda, #a8d5a2);
+  color: #155724;
+}
+
+.result-banner.wrong {
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+  color: #721c24;
+}
+
+.result-icon {
+  font-size: 32px;
+}
+
+.result-text {
+  font-size: 26px;
+}
+
+.weed-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.weed-name-section {
+  text-align: center;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed #e8f5e2;
+}
+
+.weed-name {
+  font-size: 32px;
+  font-weight: 800;
+  color: #2d5a1b;
+  margin: 0 0 4px;
+}
+
+.scientific-name {
+  font-size: 13px;
+  color: #888;
+  font-style: italic;
+  margin: 0 0 12px;
+}
+
+.weed-meta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  font-size: 13px;
+  color: #5a7c4a;
+  background: #f0f9eb;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-weight: 500;
+}
+
+.description-section,
+.funfact-section {
+  background: #f8fdf5;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.funfact-section {
+  background: #fffef0;
+  border: 1px solid #ffeaa0;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5a7c4a;
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.funfact-section .section-title {
+  color: #856404;
+}
+
+.description,
+.funfact {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #444;
+  margin: 0;
+}
+
+.next-btn {
+  display: block;
+  width: calc(100% - 40px);
+  margin: 0 20px 20px;
+  padding: 16px;
+  background: linear-gradient(135deg, #5a9a3c, #3d7a28);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.5px;
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(90, 154, 60, 0.4);
+}
+
+.next-btn:active {
+  transform: translateY(0);
+}
