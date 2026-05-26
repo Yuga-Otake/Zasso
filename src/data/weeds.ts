@@ -5,7 +5,7 @@ export const weeds: Weed[] = [
     id: 1,
     name: 'タンポポ',
     scientificName: 'Taraxacum officinale',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/A_sunflower_Taraxacum_officinale_in_Cuxhaven_Germany.jpg/480px-A_sunflower_Taraxacum_officinale_in_Cuxhaven_Germany.jpg',
+    imageUrl: '/Zasso/images/01_tanpopo.jpg',
     description:
       'キク科タンポポ属の多年草。春に黄色い花を咲かせ、綿毛（冠毛）をつけた種子を風に乗せて広がります。日本には在来種のカントウタンポポと、外来種のセイヨウタンポポがあります。',
     funFact:
@@ -18,7 +18,7 @@ export const weeds: Weed[] = [
     id: 2,
     name: 'スギナ',
     scientificName: 'Equisetum arvense',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Equisetum_arvense_frond.jpg/480px-Equisetum_arvense_frond.jpg',
+    imageUrl: '/Zasso/images/02_sugina.jpg',
     description:
       'トクサ科トクサ属の多年草。地下茎が深く張り、繰り返し刈っても再生する手強い雑草です。春にはツクシ（胞子茎）を出してから、緑のスギナ（栄養茎）が伸びてきます。',
     funFact:
@@ -31,7 +31,7 @@ export const weeds: Weed[] = [
     id: 3,
     name: 'カタバミ',
     scientificName: 'Oxalis corniculata',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Oxalis_corniculata_002.JPG/480px-Oxalis_corniculata_002.JPG',
+    imageUrl: '/Zasso/images/03_katabami.jpg',
     description:
       'カタバミ科カタバミ属の多年草。ハート形の三つ葉と小さな黄色い花が特徴。「カタバミ」の名は、葉の片側が食べられたように見えることから。石畳や舗装の隙間でも育つほど強靭です。',
     funFact:
@@ -44,7 +44,7 @@ export const weeds: Weed[] = [
     id: 4,
     name: 'ドクダミ',
     scientificName: 'Houttuynia cordata',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Houttuynia_cordata2.jpg/480px-Houttuynia_cordata2.jpg',
+    imageUrl: '/Zasso/images/04_dokudami.jpg',
     description:
       'ドクダミ科ドクダミ属の多年草。独特の強い臭いがあり、白い花びらのように見える部分は実は苞（ほう）。日陰の湿った場所を好み、一度根付くと非常に繁殖力が強い雑草です。',
     funFact:
@@ -57,7 +57,7 @@ export const weeds: Weed[] = [
     id: 5,
     name: 'ハルジオン',
     scientificName: 'Erigeron philadelphicus',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Erigeron_philadelphicus_2.jpg/480px-Erigeron_philadelphicus_2.jpg',
+    imageUrl: '/Zasso/images/05_harujion.jpg',
     description:
       'キク科ムカシヨモギ属の多年草。白〜薄ピンクの細い花びらが特徴。北アメリカ原産で大正時代に日本に入ってきた外来種。ヒメジョオンと見た目が似ており区別が難しい植物です。',
     funFact:
@@ -70,7 +70,7 @@ export const weeds: Weed[] = [
     id: 6,
     name: 'ヒメジョオン',
     scientificName: 'Erigeron annuus',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Erigeron_annuus_close.jpg/480px-Erigeron_annuus_close.jpg',
+    imageUrl: '/Zasso/images/06_himejoon.jpg',
     description:
       'キク科ムカシヨモギ属の一年草〜二年草。ハルジオンと非常によく似た白い花を咲かせますが、夏〜秋に多く見られます。北アメリカ原産の外来種で、明治時代に日本へ渡来しました。',
     funFact:
@@ -83,7 +83,7 @@ export const weeds: Weed[] = [
     id: 7,
     name: 'オオバコ',
     scientificName: 'Plantago asiatica',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Plantago_asiatica_B.jpg/480px-Plantago_asiatica_B.jpg',
+    imageUrl: '/Zasso/images/07_oobako.jpg',
     description:
       'オオバコ科オオバコ属の多年草。踏まれても踏まれても立ち上がる強い植物。葉は楕円形で葉脈が平行に走るのが特徴。人や動物に踏まれることで種子を広げる独特の戦略を持ちます。',
     funFact:
@@ -96,7 +96,7 @@ export const weeds: Weed[] = [
     id: 8,
     name: 'ナズナ',
     scientificName: 'Capsella bursa-pastoris',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Capsella_bursa-pastoris_close.jpg/480px-Capsella_bursa-pastoris_close.jpg',
+    imageUrl: '/Zasso/images/08_nazuna.jpg',
     description:
       'アブラナ科ナズナ属の越年草。春の七草のひとつで「ぺんぺん草」とも呼ばれます。三角形の実（果実）がシャミセンのバチに似ているのが名前の由来の一つ。白い小さな花を密につけます。',
     funFact:
@@ -109,7 +109,7 @@ export const weeds: Weed[] = [
     id: 9,
     name: 'ヨモギ',
     scientificName: 'Artemisia indica var. maximowiczii',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Artemisia_princeps_var_orientalis.JPG/480px-Artemisia_princeps_var_orientalis.JPG',
+    imageUrl: '/Zasso/images/09_yomogi.jpg',
     description:
       'キク科ヨモギ属の多年草。独特の香りを持ち、葉の裏は白い綿毛に覆われています。春の若芽は草餅（よもぎ餅）として食べられます。地下茎で広がり、群生することが多い植物です。',
     funFact:
@@ -122,7 +122,7 @@ export const weeds: Weed[] = [
     id: 10,
     name: 'エノコログサ',
     scientificName: 'Setaria viridis',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Setaria_viridis_kz02.jpg/480px-Setaria_viridis_kz02.jpg',
+    imageUrl: '/Zasso/images/10_enokorogusa.jpg',
     description:
       'イネ科エノコログサ属の一年草。「猫じゃらし」として有名な雑草。穂がふさふさしていて猫にとって魅力的なおもちゃになります。夏〜秋の道端でもっとも目立つイネ科雑草のひとつです。',
     funFact:
@@ -135,7 +135,7 @@ export const weeds: Weed[] = [
     id: 11,
     name: 'メヒシバ',
     scientificName: 'Digitaria ciliaris',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Digitaria_sanguinalis_kz01.jpg/480px-Digitaria_sanguinalis_kz01.jpg',
+    imageUrl: '/Zasso/images/11_mehishiba.jpg',
     description:
       'イネ科メヒシバ属の一年草。茎が地面を這いながら広がる夏型雑草の代表種。葉や茎に毛が生えていて、エノコログサと並んで最も普通に見られるイネ科雑草です。',
     funFact:
@@ -148,7 +148,7 @@ export const weeds: Weed[] = [
     id: 12,
     name: 'カラスノエンドウ',
     scientificName: 'Vicia sativa',
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Vicia_sativa_close_up.jpg/480px-Vicia_sativa_close_up.jpg',
+    imageUrl: '/Zasso/images/12_karasunoendo.jpg',
     description:
       'マメ科ソラマメ属の越年草。紅紫色の小さな花を咲かせ、黒く熟したさやが特徴。葉の先がひげ状の巻きひげになっており、他の植物などに絡みついて伸びます。',
     funFact:
