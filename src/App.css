@@ -57,6 +57,19 @@ body {
   border-radius: 20px;
 }
 
+.admin-link {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  line-height: 1;
+  transition: transform 0.2s;
+  margin-left: auto;
+}
+.admin-link:hover { transform: scale(1.2); }
+
 .app-main {
   flex: 1;
   display: flex;

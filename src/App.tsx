@@ -5,11 +5,13 @@ import { StartScreen } from './components/StartScreen';
 import { QuizCard } from './components/QuizCard';
 import { ResultCard } from './components/ResultCard';
 import { FinalScore } from './components/FinalScore';
+import { AdminPage } from './pages/AdminPage';
 import './App.css';
 
 type GamePhase = 'start' | 'quiz' | 'result' | 'final';
 
 function App() {
+  const [isAdmin, setIsAdmin] = useState(location.hash === '#/admin');
   const [phase, setPhase] = useState<GamePhase>('start');
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -56,6 +58,16 @@ function App() {
 
   const correctCount = useMemo(() => results.filter((r) => r.isCorrect).length, [results]);
 
+  if (isAdmin) {
+    return (
+      <div className="app-container">
+        <main className="app-main">
+          <AdminPage onBack={() => { location.hash = ''; setIsAdmin(false); }} />
+        </main>
+      </div>
+    );
+  }
+
   return (
     <div className="app-container">
       <header className="app-header">
@@ -67,6 +79,13 @@ function App() {
               ✅ {correctCount} / {results.length}
             </span>
           )}
+          <button
+            className="admin-link"
+            onClick={() => { location.hash = '#/admin'; setIsAdmin(true); }}
+            title="写真管理"
+          >
+            📷
+          </button>
         </div>
       </header>
 
@@ -98,7 +117,7 @@ function App() {
       </main>
 
       <footer className="app-footer">
-        <p>📸 画像出典: Wikimedia Commons</p>
+        <p>📸 写真を追加するには右上の 📷 から</p>
       </footer>
     </div>
   );
