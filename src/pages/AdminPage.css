@@ -292,3 +292,137 @@
   text-decoration: none;
 }
 .actions-link:hover { text-decoration: underline; }
+
+/* タブ */
+.tab-bar {
+  display: flex;
+  border-bottom: 2px solid #e8f5e2;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 13px 8px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+}
+
+.tab-btn:hover { color: #5a7c4a; background: #f8fdf5; }
+
+.tab-btn.active {
+  color: #2d5a1b;
+  border-bottom-color: #5a9a3c;
+  background: #f0f9eb;
+}
+
+/* タブコンテンツ */
+.tab-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* フォーム部品 */
+.required {
+  color: #e05050;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.optional {
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 400;
+  margin-left: 4px;
+}
+
+.text-input {
+  padding: 11px 14px;
+  border: 2px solid #d4e6c3;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+  width: 100%;
+}
+.text-input:focus { border-color: #5a9a3c; }
+
+.text-area {
+  padding: 11px 14px;
+  border: 2px solid #d4e6c3;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  font-family: inherit;
+  resize: vertical;
+  line-height: 1.6;
+  width: 100%;
+}
+.text-area:focus { border-color: #5a9a3c; }
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* 難易度ラジオ */
+.radio-group {
+  display: flex;
+  gap: 8px;
+}
+
+.radio-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border: 2px solid #d4e6c3;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.radio-btn input { display: none; }
+
+.radio-btn:hover {
+  border-color: #5a9a3c;
+  color: #2d5a1b;
+  background: #f0f9eb;
+}
+
+.radio-btn.selected {
+  background: #5a9a3c;
+  border-color: #5a9a3c;
+  color: white;
+}
+
+/* token-saved を upload-section 外に出したので調整 */
+.token-saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #e8f5e2;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: #5a7c4a;
+  font-weight: 600;
+  border-bottom: 1px solid #d4e6c3;
+}

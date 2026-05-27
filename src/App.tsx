@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
-import { weeds, generateChoices, shuffleWeeds } from './data/weeds';
+import { weeds as builtinWeeds, generateChoices, shuffleWeeds } from './data/weeds';
+import { useCustomWeeds } from './hooks/useCustomWeeds';
 import type { QuizQuestion, QuizResult } from './types/weed';
 import { StartScreen } from './components/StartScreen';
 import { QuizCard } from './components/QuizCard';
@@ -13,6 +14,8 @@ type GamePhase = 'start' | 'quiz' | 'result' | 'final';
 function App() {
   const [isAdmin, setIsAdmin] = useState(location.hash === '#/admin');
   const [phase, setPhase] = useState<GamePhase>('start');
+  const customWeeds = useCustomWeeds();
+  const weeds = useMemo(() => [...builtinWeeds, ...customWeeds], [customWeeds]);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [results, setResults] = useState<QuizResult[]>([]);

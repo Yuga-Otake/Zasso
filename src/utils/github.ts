@@ -42,20 +42,15 @@ async function getFileSha(path: string, token: string): Promise<string | null> {
   return data.sha;
 }
 
-// ファイルをコミット
-export async function uploadImage(
-  filename: string,
+// ファイルをコミット（汎用）
+async function commitFile(
+  path: string,
   base64: string,
-  weedName: string,
+  message: string,
   token: string
 ): Promise<void> {
-  const path = `public/images/${filename}`;
   const sha = await getFileSha(path, token);
-
-  const body: Record<string, string> = {
-    message: `feat: ${weedName}の写真を追加`,
-    content: base64,
-  };
+  const body: Record<string, string> = { message, content: base64 };
   if (sha) body.sha = sha;
 
   const res = await fetch(`${API_BASE}/repos/${REPO}/contents/${path}`, {
@@ -70,6 +65,91 @@ export async function uploadImage(
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    throw new Error(err.message ?? `アップロード失敗: ${res.status}`);
+    throw new Error(err.message ?? `コミット失敗: ${res.status}`);
+  }
+}
+
+// 既存雑草の写真をアップロード
+export async function uploadImage(
+  filename: string,
+  base64: string,
+  weedName: string,
+  token: string
+): Promise<void> {
+  await commitFile(
+    `public/images/${filename}`,
+    base64,
+    `feat: ${weedName}の写真を追加`,
+    token
+  );
+}
+
+// weeds-custom.json の現在の内容をGitHubから取得
+async function fetchCustomWeedsFromGitHub(token: string): Promise<{ weeds: WeedData[]; sha: string | null }> {
+  const res = await fetch(`${API_BASE}/repos/${REPO}/contents/public/weeds-custom.json`, {
+    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+  });
+  if (res.status === 404) return { weeds: [], sha: null };
+  if (!res.ok) throw new Error(`取得失敗: ${res.status}`);
+  const data = await res.json();
+  const decoded = JSON.parse(atob(data.content.replace(/\n/g, '')));
+  return { weeds: Array.isArray(decoded) ? decoded : [], sha: data.sha };
+}
+
+export type WeedData = {
+  id: number;
+  name: string;
+  scientificName: string;
+  imageUrl: string;
+  description: string;
+  funFact: string;
+  difficulty: 'easy' | 'normal' | 'hard';
+  season: string;
+  habitat: string;
+};
+
+// 新しい植物を登録（写真アップロード + JSON更新）
+export async function registerNewWeed(
+  weedData: Omit<WeedData, 'id' | 'imageUrl'>,
+  imageBase64: string,
+  token: string
+): Promise<void> {
+  const id = Date.now();
+  const filename = `custom_${id}.jpg`;
+  const imageUrl = `/Zasso/images/${filename}`;
+
+  // 1. 写真をアップロード
+  await commitFile(
+    `public/images/${filename}`,
+    imageBase64,
+    `feat: 新しい植物「${weedData.name}」の写真を追加`,
+    token
+  );
+
+  // 2. weeds-custom.json を更新
+  const { weeds: existing, sha } = await fetchCustomWeedsFromGitHub(token);
+  const newWeed: WeedData = { ...weedData, id, imageUrl };
+  const updated = [...existing, newWeed];
+  const jsonBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(updated, null, 2))));
+
+  const body: Record<string, string> = {
+    message: `feat: 新しい植物「${weedData.name}」を追加`,
+    content: jsonBase64,
+  };
+  if (sha) body.sha = sha;
+
+  const res = await fetch(`${API_BASE}/repos/${REPO}/contents/public/weeds-custom.json`, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message ?? `JSON更新失敗: ${res.status}`);
   }
 }
